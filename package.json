@@ -50,7 +50,7 @@
     "@nestjs/schematics": "^12.0.0",
     "@nestjs/testing": "^12.0.1",
     "@types/node": "^24.0.0",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "dependency-cruiser": "^18.9.0",
     "husky": "^9.1.7",
     "oxlint": "^1.58.0",
