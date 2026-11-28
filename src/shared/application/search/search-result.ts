@@ -1,4 +1,4 @@
-import { ValueObject } from '../../domain/value-object.js';
+import { ValueObject } from '../../domain/vo/value-object.js';
 import type { SearchParams } from './search-params.js';
 
 export type SearchOutput<Item> = {

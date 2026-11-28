@@ -1,4 +1,4 @@
-import { type UniqueId } from './unique-id.value-object.js';
+import type { UniqueId } from '../vo/unique-id.value-object.js';
 
 export abstract class Entity {
   protected constructor(readonly id: UniqueId) {}

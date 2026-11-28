@@ -1,9 +1,9 @@
 import { SortDirection } from '../../../shared/application/search/search-params.js';
 import { SearchResult } from '../../../shared/application/search/search-result.js';
-import type { UniqueId } from '../../../shared/domain/unique-id.value-object.js';
+import type { Sku } from '../../../shared/domain/vo/sku.value-object.js';
+import type { UniqueId } from '../../../shared/domain/vo/unique-id.value-object.js';
 import type { ProductSnapshot } from '../../domain/entity/product.entity.js';
 import { Product } from '../../domain/entity/product.entity.js';
-import type { Sku } from '../../domain/vo/sku.value-object.js';
 import type { ProductRepository } from '../port/product.repository.js';
 
 import type { ProductSearchCriteria, ProductSearchParams, ProductSortField } from '../product-search.js';

@@ -1,6 +1,6 @@
+import { DomainEvent } from '../event/domain-event.js';
+import { UniqueId } from '../vo/unique-id.value-object.js';
 import { AggregateRoot } from './aggregate-root.js';
-import { DomainEvent } from './domain-event.js';
-import { UniqueId } from './unique-id.value-object.js';
 
 class CounterIncremented extends DomainEvent {
   readonly eventName = 'CounterIncremented';

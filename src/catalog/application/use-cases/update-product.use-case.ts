@@ -1,5 +1,5 @@
 import type { UseCase } from '../../../shared/application/use-case.js';
-import { Money } from '../../../shared/domain/money.value-object.js';
+import { Money } from '../../../shared/domain/vo/money.value-object.js';
 import { ProductName } from '../../domain/vo/product-name.value-object.js';
 import { loadProduct } from '../load-product.js';
 import type { ProductRepository } from '../port/product.repository.js';

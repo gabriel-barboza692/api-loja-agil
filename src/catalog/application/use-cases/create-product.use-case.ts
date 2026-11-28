@@ -1,8 +1,8 @@
 import type { UseCase } from '../../../shared/application/use-case.js';
-import { Money } from '../../../shared/domain/money.value-object.js';
+import { Money } from '../../../shared/domain/vo/money.value-object.js';
+import { Sku } from '../../../shared/domain/vo/sku.value-object.js';
 import { Product } from '../../domain/entity/product.entity.js';
 import { ProductName } from '../../domain/vo/product-name.value-object.js';
-import { Sku } from '../../domain/vo/sku.value-object.js';
 import { SkuAlreadyInUseError } from '../error/sku-already-in-error.js';
 
 import type { ProductRepository } from '../port/product.repository.js';

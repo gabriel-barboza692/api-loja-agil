@@ -1,5 +1,5 @@
-import { ValueObject } from '../../../shared/domain/value-object.js';
-import { InvalidSkuError } from '../error/invalid-sku.error.js';
+import { InvalidSkuError } from '../../../identity/domain/errors/invalid-sku.error.js';
+import { ValueObject } from './value-object.js';
 
 /** Código base de 3 a 12 letras ou dígitos, com variação opcional: ABC123-AZUL. */
 const SKU_PATTERN = /^[A-Z0-9]{3,12}(-[A-Z0-9]{1,6})?$/;

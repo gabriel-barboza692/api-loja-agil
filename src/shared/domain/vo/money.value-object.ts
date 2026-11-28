@@ -1,4 +1,4 @@
-import { InvalidMoneyError } from './error/invalid-money.error.js';
+import { InvalidMoneyError } from '../error/invalid-money.error.js';
 import { ValueObject } from './value-object.js';
 
 export class Money extends ValueObject<{ cents: number }> {

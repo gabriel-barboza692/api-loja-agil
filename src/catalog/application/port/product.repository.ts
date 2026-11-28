@@ -1,7 +1,7 @@
 import type { SearchResult } from '../../../shared/application/search/search-result.js';
-import type { UniqueId } from '../../../shared/domain/unique-id.value-object.js';
+import type { Sku } from '../../../shared/domain/vo/sku.value-object.js';
+import type { UniqueId } from '../../../shared/domain/vo/unique-id.value-object.js';
 import type { Product } from '../../domain/entity/product.entity.js';
-import type { Sku } from '../../domain/vo/sku.value-object.js';
 import type { ProductSearchCriteria } from '../product-search.js';
 
 export interface ProductRepository {

@@ -1,4 +1,4 @@
-import { ValueObject } from '../../src/shared/domain/value-object.js';
+import { ValueObject } from '../../src/shared/domain/vo/value-object.js';
 import { InvalidCouponError } from './invalid-coupon.erro.js';
 import type { Money } from './money.js';
 

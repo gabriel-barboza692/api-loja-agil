@@ -1,5 +1,5 @@
-import { AggregateRoot } from '../../../shared/domain/aggregate-root.js';
-import { UniqueId } from '../../../shared/domain/unique-id.value-object.js';
+import { AggregateRoot } from '../../../shared/domain/entity/aggregate-root.js';
+import { UniqueId } from '../../../shared/domain/vo/unique-id.value-object.js';
 import { Role } from '../enum/role.js';
 import { UserRegistered } from '../event/user-registered.event.js';
 import { type PasswordVerifier } from '../port/password-verifier.js';

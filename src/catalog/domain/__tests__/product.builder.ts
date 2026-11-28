@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
 
-import { UniqueId } from '../../../shared/domain/unique-id.value-object.js';
+import { UniqueId } from '../../../shared/domain/vo/unique-id.value-object.js';
 import type { ProductSnapshot } from '../entity/product.entity.js';
 import { Product } from '../entity/product.entity.js';
 

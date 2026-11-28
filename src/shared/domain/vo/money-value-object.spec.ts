@@ -1,4 +1,4 @@
-import { InvalidMoneyError } from './error/invalid-money.error.js';
+import { InvalidMoneyError } from '../error/invalid-money.error.js';
 import { Money } from './money.value-object.js';
 
 describe('Money', () => {

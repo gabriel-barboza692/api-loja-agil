@@ -1,4 +1,4 @@
-import { ValueObject } from '../../domain/value-object.js';
+import { ValueObject } from '../../domain/vo/value-object.js';
 import { InvalidSearchParamsError } from '../error/invalid-search-params.error.js';
 
 export const SortDirection = { ASC: 'asc', DESC: 'desc' } as const;

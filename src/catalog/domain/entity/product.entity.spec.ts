@@ -1,6 +1,6 @@
-import { Money } from '../../../shared/domain/money.value-object.js';
+import { Money } from '../../../shared/domain/vo/money.value-object.js';
+import { Sku } from '../../../shared/domain/vo/sku.value-object.js';
 import { ProductName } from '../vo/product-name.value-object.js';
-import { Sku } from '../vo/sku.value-object.js';
 import type { ProductSnapshot } from './product.entity.js';
 import { Product } from './product.entity.js';
 

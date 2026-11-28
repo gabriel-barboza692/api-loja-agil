@@ -1,4 +1,4 @@
-import { ValueObject } from '../../../shared/domain/value-object.js';
+import { ValueObject } from '../../../shared/domain/vo/value-object.js';
 import { InvalidNameError } from '../errors/invalid-name.error.js';
 
 const MIN_LENGTH = 2;

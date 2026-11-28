@@ -1,4 +1,4 @@
-import { UniqueId } from '../../../shared/domain/unique-id.value-object.js';
+import { UniqueId } from '../../../shared/domain/vo/unique-id.value-object.js';
 import { aUser } from '../../domain/__tests__/user.builder.js';
 import type { User } from '../../domain/entity/user.entity.js';
 import { WeakPasswordError } from '../../domain/errors/weak-password-error.js';

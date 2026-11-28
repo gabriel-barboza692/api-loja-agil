@@ -1,4 +1,4 @@
-import { UniqueId } from '../../shared/domain/unique-id.value-object.js';
+import { UniqueId } from '../../shared/domain/vo/unique-id.value-object.js';
 import type { User } from '../domain/entity/user.entity.js';
 import { UserNotFoundError } from './error/user-not-found.error.js';
 import type { UserRepository } from './port/user.repository.js';

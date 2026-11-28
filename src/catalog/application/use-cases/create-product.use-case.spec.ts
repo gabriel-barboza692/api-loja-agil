@@ -1,5 +1,5 @@
+import { Sku } from '../../../shared/domain/vo/sku.value-object.js';
 import { aProduct } from '../../domain/__tests__/product.builder.js';
-import { Sku } from '../../domain/vo/sku.value-object.js';
 import { InMemoryProductRepository } from '../__tests__/in-memory-product.repository.js';
 import { SkuAlreadyInUseError } from '../error/sku-already-in-error.js';
 import { CreateProductUseCase } from './create-product.use-case.js';

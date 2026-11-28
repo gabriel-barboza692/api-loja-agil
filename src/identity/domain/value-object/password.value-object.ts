@@ -1,4 +1,4 @@
-import { ValueObject } from '../../../shared/domain/value-object.js';
+import { ValueObject } from '../../../shared/domain/vo/value-object.js';
 import { WeakPasswordError } from '../errors/weak-password-error.js';
 
 export class Password extends ValueObject<{ value: string }> {

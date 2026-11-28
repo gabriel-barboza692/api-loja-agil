@@ -1,4 +1,4 @@
-import { ValueObject } from '../../../shared/domain/value-object.js';
+import { ValueObject } from '../../../shared/domain/vo/value-object.js';
 import { InvalidEmailError } from '../errors/invalid-email.error.js';
 
 const MAX_LENGTH = 254;

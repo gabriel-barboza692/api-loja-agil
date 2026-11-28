@@ -1,4 +1,4 @@
-import { UniqueId } from '../../../shared/domain/unique-id.value-object.js';
+import { UniqueId } from '../../../shared/domain/vo/unique-id.value-object.js';
 import { aUser } from '../../domain/__tests__/user.builder.js';
 import { InMemoryUserRepository } from '../__tests__/in-memory-user.repository.js';
 import { UserNotFoundError } from '../error/user-not-found.error.js';
