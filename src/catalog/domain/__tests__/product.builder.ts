@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+
 import { UniqueId } from '../../../shared/domain/unique-id.value-object.js';
 import type { ProductSnapshot } from '../entity/product.entity.js';
 import { Product } from '../entity/product.entity.js';
@@ -11,6 +12,10 @@ export class ProductBuilder {
     priceInCents: faker.number.int({ min: 100, max: 100_000 }),
     active: true,
   };
+
+  withId(id: string): this {
+    return this.with({ id });
+  }
 
   withSku(sku: string): this {
     return this.with({ sku });

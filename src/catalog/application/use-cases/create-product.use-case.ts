@@ -5,8 +5,8 @@ import { ProductName } from '../../domain/vo/product-name.value-object.js';
 import { Sku } from '../../domain/vo/sku.value-object.js';
 import { SkuAlreadyInUseError } from '../error/sku-already-in-error.js';
 
+import type { ProductRepository } from '../port/product.repository.js';
 import { toProductOutput, type ProductOutput } from '../product-output.js';
-import type { ProductRepository } from '../product.repository.js';
 
 export type CreateProductInput = {
   sku: string;
