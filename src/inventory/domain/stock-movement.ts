@@ -15,9 +15,9 @@ export type StockMovement = Readonly<{
   onHandChange: number;
   reservedChange: number;
   reason: string | null;
-  ocurredAt: Date;
+  occurredAt: Date;
 }>;
 
 export function stockMovement(type: StockMovementType, change: StockLevelChange, reason?: string): StockMovement {
-  return { type, ...change, reason: reason ?? null, ocurredAt: new Date() };
+  return { type, ...change, reason: reason ?? null, occurredAt: new Date() };
 }

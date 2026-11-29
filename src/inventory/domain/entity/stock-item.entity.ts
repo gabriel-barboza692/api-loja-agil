@@ -2,8 +2,9 @@ import { AggregateRoot } from '../../../shared/domain/entity/aggregate-root.js';
 import { Sku } from '../../../shared/domain/vo/sku.value-object.js';
 import { UniqueId } from '../../../shared/domain/vo/unique-id.value-object.js';
 import { EmptyStockMovementError } from '../error/empty-stock-movement.error.js';
-import { MissingAdjustmentReasonError } from '../error/missing-adjustment-reason.error.js';
-import { stockMovement, StockMovementType, type StockMovement } from '../stock-movement.js';
+import type { StockMovement } from '../stock-movement.js';
+import { StockMovementType, stockMovement } from '../stock-movement.js';
+import type { AdjustmentReason } from '../vo/adjustment-reason.value-object.js';
 import { StockLevel } from '../vo/stock-level.value-object.js';
 import { StockQuantity } from '../vo/stock-quantity.value-object.js';
 
@@ -23,19 +24,8 @@ export type StockItemSnapshot = {
   minimumLevel: number;
 };
 
-function ensureNotEmpty(quantity: StockQuantity): void {
-  if (quantity.isZero()) {
-    throw new EmptyStockMovementError();
-  }
-}
-
-function parseReason(reason: string): string {
-  const trimmed = reason.trim();
-  if (!trimmed) {
-    throw new MissingAdjustmentReasonError();
-  }
-  return trimmed;
-}
+/** Operações do nível que movimentam uma quantidade positiva. */
+type LevelOperation = 'receive' | 'reserve' | 'release' | 'commit';
 
 export class StockItem extends AggregateRoot {
   private readonly movements: StockMovement[] = [];
@@ -48,29 +38,41 @@ export class StockItem extends AggregateRoot {
   }
 
   static create(props: CreateStockItemProps): StockItem {
-    return new StockItem(UniqueId.create(), { ...props, level: StockLevel.empty() });
+    return new StockItem(UniqueId.create(), {
+      ...props,
+      level: StockLevel.empty(),
+    });
   }
 
   static restore(snapshot: StockItemSnapshot): StockItem {
     return new StockItem(UniqueId.from(snapshot.id), {
       sku: Sku.create(snapshot.sku),
-      level: StockLevel.of(StockQuantity.of(snapshot.onHand), StockQuantity.of(snapshot.reserved)),
+      level: StockLevel.fromPrimitives(snapshot.onHand, snapshot.reserved),
       minimumLevel: StockQuantity.of(snapshot.minimumLevel),
     });
   }
 
   receive(quantity: StockQuantity): void {
-    ensureNotEmpty(quantity);
-    this.changeLevel(StockMovementType.RECEIPT, this.props.level.receive(quantity));
+    this.move(StockMovementType.RECEIPT, quantity, 'receive');
   }
 
-  adjust(counted: StockQuantity, reason: string): void {
-    const adjustmentReason = parseReason(reason);
+  reserve(quantity: StockQuantity): void {
+    this.move(StockMovementType.RESERVATION, quantity, 'reserve');
+  }
+
+  release(quantity: StockQuantity): void {
+    this.move(StockMovementType.RELEASE, quantity, 'release');
+  }
+
+  commit(quantity: StockQuantity): void {
+    this.move(StockMovementType.COMMIT, quantity, 'commit');
+  }
+
+  adjust(counted: StockQuantity, reason: AdjustmentReason): void {
     const next = this.props.level.countedAs(counted);
-    if (next.equals(this.props.level)) {
-      return;
+    if (!next.equals(this.props.level)) {
+      this.changeLevel(StockMovementType.ADJUSTMENT, next, reason.toString());
     }
-    this.changeLevel(StockMovementType.ADJUSTMENT, next, adjustmentReason);
   }
 
   available(): StockQuantity {
@@ -86,9 +88,16 @@ export class StockItem extends AggregateRoot {
       id: this.id.toString(),
       sku: this.props.sku.toString(),
       ...this.props.level.toPrimitives(),
-
       minimumLevel: this.props.minimumLevel.toNumber(),
     };
+  }
+
+  /** Entrada, reserva, liberação e baixa: quantidade positiva e um movimento. */
+  private move(type: StockMovementType, quantity: StockQuantity, operation: LevelOperation): void {
+    if (quantity.isZero()) {
+      throw new EmptyStockMovementError();
+    }
+    this.changeLevel(type, this.props.level[operation](quantity));
   }
 
   private changeLevel(type: StockMovementType, next: StockLevel, reason?: string): void {

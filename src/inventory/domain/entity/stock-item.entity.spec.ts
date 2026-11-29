@@ -1,10 +1,12 @@
 import { Sku } from '../../../shared/domain/vo/sku.value-object.js';
 import { StockMovementType } from '../stock-movement.js';
+import { AdjustmentReason } from '../vo/adjustment-reason.value-object.js';
 import { StockQuantity } from '../vo/stock-quantity.value-object.js';
 import type { StockItemSnapshot } from './stock-item.entity.js';
 import { StockItem } from './stock-item.entity.js';
 
-const NOW = new Date('2026-11-10R12:00:00.000Z');
+const NOW = new Date('2026-11-10T12:00:00.000Z');
+const MONTHLY_COUNT = AdjustmentReason.create('Contagem mensal');
 
 function newMugStock(): StockItem {
   return StockItem.create({
@@ -27,13 +29,14 @@ describe('StockItem', () => {
     vi.setSystemTime(NOW);
   });
 
-  afterAll(() => {
+  afterEach(() => {
     vi.useRealTimers();
   });
 
   describe('create and restore', () => {
-    test('should start empty, with nothing reserved', () => {
+    it('should start empty, with nothing reserved', () => {
       const stock = newMugStock();
+
       expect(stock.toSnapshot()).toEqual({
         id: expect.any(String),
         sku: 'CAN001',
@@ -44,13 +47,14 @@ describe('StockItem', () => {
       expect(stock.available().toNumber()).toBe(0);
     });
 
-    test('should rebuild an item from its snapshot', () => {
+    it('should rebuild an item from its snapshot', () => {
       const stock = StockItem.restore(storedMugStock);
+
       expect(stock.toSnapshot()).toEqual(storedMugStock);
       expect(stock.available().toNumber()).toBe(12);
     });
 
-    test('should refuse a snapshot with more reserved than on hand', () => {
+    it('should refuse a snapshot with more reserved than on hand', () => {
       expect(() => StockItem.restore({ ...storedMugStock, reserved: 21 })).toThrow(
         expect.objectContaining({ code: 'STOCK_BELOW_RESERVED' }),
       );
@@ -58,29 +62,33 @@ describe('StockItem', () => {
   });
 
   describe('receive', () => {
-    test('should add units to the stock on hand', () => {
+    it('should add units to the stock on hand', () => {
       const stock = newMugStock();
+
       stock.receive(StockQuantity.of(30));
+
       expect(stock.toSnapshot().onHand).toBe(30);
       expect(stock.available().toNumber()).toBe(30);
     });
 
-    test('should record a receipt movement', () => {
+    it('should record a receipt movement', () => {
       const stock = newMugStock();
+
       stock.receive(StockQuantity.of(30));
+
       expect(stock.pullMovements()).toEqual([
         {
           type: StockMovementType.RECEIPT,
           onHandChange: 30,
           reservedChange: 0,
           reason: null,
-          ocurredAt: NOW,
+          occurredAt: NOW,
         },
       ]);
-      expect(stock.pullDomainEvents()).toEqual([]);
+      expect(stock.pullMovements()).toEqual([]);
     });
 
-    test('should refuse to receive zero units', () => {
+    it('should refuse to receive zero units', () => {
       expect(() => newMugStock().receive(StockQuantity.zero())).toThrow(
         expect.objectContaining({
           code: 'EMPTY_STOCK_MOVEMENT',
@@ -89,10 +97,13 @@ describe('StockItem', () => {
       );
     });
   });
+
   describe('adjust', () => {
-    test('should set the counted units and record the difference', () => {
+    it('should set the counted units and record the difference', () => {
       const stock = StockItem.restore(storedMugStock);
-      stock.adjust(StockQuantity.of(17), 'Contagem mensal');
+
+      stock.adjust(StockQuantity.of(17), MONTHLY_COUNT);
+
       expect(stock.toSnapshot().onHand).toBe(17);
       expect(stock.pullMovements()).toEqual([
         {
@@ -100,20 +111,23 @@ describe('StockItem', () => {
           onHandChange: -3,
           reservedChange: 0,
           reason: 'Contagem mensal',
-          ocurredAt: NOW,
+          occurredAt: NOW,
         },
       ]);
     });
 
-    test('should record nothing when the count matches', () => {
+    it('should record nothing when the count matches', () => {
       const stock = StockItem.restore(storedMugStock);
-      stock.adjust(StockQuantity.of(20), 'Quantidade mensal');
+
+      stock.adjust(StockQuantity.of(20), MONTHLY_COUNT);
+
       expect(stock.pullMovements()).toEqual([]);
     });
 
-    test('should refuse a count below the reserved units', () => {
+    it('should refuse a count below the reserved units', () => {
       const stock = StockItem.restore(storedMugStock);
-      expect(() => stock.adjust(StockQuantity.of(7), 'Avaria')).toThrow(
+
+      expect(() => stock.adjust(StockQuantity.of(7), MONTHLY_COUNT)).toThrow(
         expect.objectContaining({
           code: 'STOCK_BELOW_RESERVED',
           message: 'O estoque físico (7) não pode ficar abaixo do reservado (8).',
@@ -122,14 +136,50 @@ describe('StockItem', () => {
       expect(stock.toSnapshot().onHand).toBe(20);
     });
 
-    test.each(['', '   '])('should require a reason (%#)', (reason) => {
+    it('should release units and record the release', () => {
       const stock = StockItem.restore(storedMugStock);
-      expect(() => stock.adjust(StockQuantity.of(17), reason)).toThrow(
+
+      stock.release(StockQuantity.of(8));
+
+      expect(stock.toSnapshot()).toMatchObject({ onHand: 20, reserved: 0 });
+      expect(stock.pullMovements()).toEqual([
         expect.objectContaining({
-          code: 'MISSING_ADJUSTMENT_REASON',
-          message: 'Informe o motivo do ajuste de estoque.',
+          type: StockMovementType.RELEASE,
+          onHandChange: 0,
+          reservedChange: -8,
         }),
-      );
+      ]);
+    });
+
+    it('should commit reserved units and record the commit', () => {
+      const stock = StockItem.restore(storedMugStock);
+
+      stock.commit(StockQuantity.of(8));
+
+      expect(stock.toSnapshot()).toMatchObject({ onHand: 12, reserved: 0 });
+      expect(stock.pullMovements()).toEqual([
+        expect.objectContaining({
+          type: StockMovementType.COMMIT,
+          onHandChange: -8,
+          reservedChange: -8,
+        }),
+      ]);
+    });
+
+    it('should leave the item untouched when a reservation is refused', () => {
+      const stock = StockItem.restore(storedMugStock);
+
+      expect(() => stock.reserve(StockQuantity.of(13))).toThrow(expect.objectContaining({ code: 'INSUFFICIENT_STOCK' }));
+      expect(stock.toSnapshot()).toEqual(storedMugStock);
+      expect(stock.pullMovements()).toEqual([]);
+    });
+
+    it.each([
+      ['reserve', (stock: StockItem) => stock.reserve(StockQuantity.zero())],
+      ['release', (stock: StockItem) => stock.release(StockQuantity.zero())],
+      ['commit', (stock: StockItem) => stock.commit(StockQuantity.zero())],
+    ])('should refuse to %s zero units', (_operation, act) => {
+      expect(() => act(StockItem.restore(storedMugStock))).toThrow(expect.objectContaining({ code: 'EMPTY_STOCK_MOVEMENT' }));
     });
   });
 });
