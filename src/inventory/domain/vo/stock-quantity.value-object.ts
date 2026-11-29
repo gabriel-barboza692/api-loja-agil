@@ -1,5 +1,5 @@
-import { ValueObject } from '../../shared/domain/vo/value-object.js';
-import { InvalidStockQuantityError } from './error/invalid-stock-quantity.error.js';
+import { ValueObject } from '../../../shared/domain/vo/value-object.js';
+import { InvalidStockQuantityError } from '../error/invalid-stock-quantity.error.js';
 
 export class StockQuantity extends ValueObject<{ units: number }> {
   static of(units: number): StockQuantity {
