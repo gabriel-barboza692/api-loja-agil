@@ -1,4 +1,4 @@
-import { InvalidSkuError } from '../../../identity/domain/errors/invalid-sku.error.js';
+import { InvalidSkuError } from '../error/invalid-sku.error.js';
 import { Sku } from './sku.value-object.js';
 
 describe('Sku', () => {
