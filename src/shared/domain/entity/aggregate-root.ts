@@ -1,4 +1,4 @@
-import { type DomainEvent } from './domain-event.js';
+import type { DomainEvent } from '../event/domain-event.js';
 import { Entity } from './entity.js';
 
 export abstract class AggregateRoot extends Entity {

@@ -1,4 +1,4 @@
-import { DomainError } from '../../src/shared/domain/domain-error.js';
+import { DomainError } from '../../src/shared/domain/error/domain-error.js';
 
 export class InvalidQuantityError extends DomainError {
   readonly code = 'INVALID_QUANTITY';

@@ -1,6 +1,6 @@
+import { Sku } from '../../../shared/domain/vo/sku.value-object.js';
 import { aProduct } from '../../domain/__tests__/product.builder.js';
 import { ProductName } from '../../domain/vo/product-name.value-object.js';
-import { Sku } from '../../domain/vo/sku.value-object.js';
 import { InMemoryProductRepository } from './in-memory-product.repository.js';
 
 describe('InMemoryProductRepository', () => {

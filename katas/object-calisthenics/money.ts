@@ -1,4 +1,4 @@
-import { ValueObject } from '../../src/shared/domain/value-object.js';
+import { ValueObject } from '../../src/shared/domain/vo/value-object.js';
 
 export class Money extends ValueObject<{ cents: number }> {
   static ofCents(cents: number): Money {

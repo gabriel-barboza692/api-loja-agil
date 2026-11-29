@@ -1,4 +1,4 @@
-import { UniqueId } from '../../../shared/domain/unique-id.value-object.js';
+import { UniqueId } from '../../../shared/domain/vo/unique-id.value-object.js';
 import { aUser } from '../../domain/__tests__/user.builder.js';
 import { Email } from '../../domain/value-object/email.value-object.js';
 import { Name } from '../../domain/value-object/name.value-object.js';

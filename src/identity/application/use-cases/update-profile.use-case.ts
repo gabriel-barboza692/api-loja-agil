@@ -1,5 +1,5 @@
 import type { UseCase } from '../../../shared/application/use-case.js';
-import { UniqueId } from '../../../shared/domain/unique-id.value-object.js';
+import { UniqueId } from '../../../shared/domain/vo/unique-id.value-object.js';
 import type { User } from '../../domain/entity/user.entity.js';
 import { Email } from '../../domain/value-object/email.value-object.js';
 import { Name } from '../../domain/value-object/name.value-object.js';

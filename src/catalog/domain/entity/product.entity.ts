@@ -1,8 +1,8 @@
-import { AggregateRoot } from '../../../shared/domain/aggregate-root.js';
-import { Money } from '../../../shared/domain/money.value-object.js';
-import { UniqueId } from '../../../shared/domain/unique-id.value-object.js';
+import { AggregateRoot } from '../../../shared/domain/entity/aggregate-root.js';
+import { Money } from '../../../shared/domain/vo/money.value-object.js';
+import { Sku } from '../../../shared/domain/vo/sku.value-object.js';
+import { UniqueId } from '../../../shared/domain/vo/unique-id.value-object.js';
 import { ProductName } from '../vo/product-name.value-object.js';
-import { Sku } from '../vo/sku.value-object.js';
 
 type ProductProps = {
   sku: Sku;

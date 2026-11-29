@@ -1,4 +1,4 @@
-import { DomainError } from '../domain-error.js';
+import { DomainError } from './domain-error.js';
 
 export class InvalidIdError extends DomainError {
   code: string = 'INVALID_ID';

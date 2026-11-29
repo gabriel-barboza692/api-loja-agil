@@ -1,4 +1,4 @@
-import { ValueObject } from '../../../shared/domain/value-object.js';
+import { ValueObject } from '../../../shared/domain/vo/value-object.js';
 import { InvalidPasswordHashError } from '../errors/invalid-password-hash.error.js';
 
 export class PasswordHash extends ValueObject<{ value: string }> {

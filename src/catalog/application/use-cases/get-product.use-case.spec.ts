@@ -1,4 +1,4 @@
-import { UniqueId } from '../../../shared/domain/unique-id.value-object.js';
+import { UniqueId } from '../../../shared/domain/vo/unique-id.value-object.js';
 import { aProduct } from '../../domain/__tests__/product.builder.js';
 import { InMemoryProductRepository } from '../__tests__/in-memory-product.repository.js';
 import { ProductNotFoundError } from '../error/product-not-found.error.js';

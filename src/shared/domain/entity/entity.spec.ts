@@ -1,5 +1,5 @@
+import { UniqueId } from '../vo/unique-id.value-object.js';
 import { Entity } from './entity.js';
-import { UniqueId } from './unique-id.value-object.js';
 
 class Customer extends Entity {
   constructor(
